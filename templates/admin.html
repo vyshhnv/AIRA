@@ -1,0 +1,24 @@
+<h2>Dashboard</h2>
+
+<p>Total: {{total}}</p>
+<p>Contacted: {{contacted}}</p>
+<p>Enrolled: {{enrolled}}</p>
+
+<table border="1">
+<tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr>
+
+{% for lead in leads %}
+<tr>
+<td>{{lead.name}}</td>
+<td>{{lead.email}}</td>
+<td>{{lead.status}}</td>
+<td>
+<form method="post" action="/update-status">
+<input type="hidden" name="phone" value="{{lead.phone}}">
+<button name="status" value="contacted">Contacted</button>
+<button name="status" value="enrolled">Enrolled</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>

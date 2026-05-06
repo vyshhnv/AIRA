@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.env
+.env.*
+
+venv/
+env/
+
+.git
+.gitignore
+
+memory_store.json
+embedding_cache.db
+leads.db
