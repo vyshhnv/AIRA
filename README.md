@@ -1,180 +1,153 @@
-# Aira – AI-Powered Course Advisor & Lead Intelligence Platform
+# Aira — AI-Powered Enrollment Assistant
 
 <p align="left">
-
-<img src="https://img.shields.io/badge/FastAPI-0.115-green?style=for-the-badge&logo=fastapi" />
-<img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python" />
-<img src="https://img.shields.io/badge/SQLite-Database-lightgrey?style=for-the-badge&logo=sqlite" />
-<img src="https://img.shields.io/badge/Ollama-Local_LLM-black?style=for-the-badge" />
-<img src="https://img.shields.io/badge/FAISS-Vector_Search-purple?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-Active_Development-orange?style=for-the-badge" />
-<img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" />
-
+  <img src="https://img.shields.io/badge/FastAPI-0.115-green?style=for-the-badge&logo=fastapi" />
+  <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python" />
+  <img src="https://img.shields.io/badge/SQLite-Database-lightgrey?style=for-the-badge&logo=sqlite" />
+  <img src="https://img.shields.io/badge/Ollama-Local_LLM-black?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/FAISS-Vector_Search-purple?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Active_Development-orange?style=for-the-badge" />
 </p>
 
-Aira is an AI-powered conversational platform designed for educational institutes to streamline student guidance, lead qualification, course recommendations, and admission workflows.
+---
 
-The platform combines conversational AI, intelligent lead extraction, recommendation systems, and automation workflows into a unified admission assistance solution.
+## Overview
+
+**Aira** is an AI-powered enrollment assistant designed for educational institutes, training centers, and colleges. It automates student engagement through conversational AI — qualifying leads, recommending courses, and managing follow-up workflows without manual intervention.
+
+The project is currently in active prototype development, combining a modular FastAPI backend, local LLM inference via Ollama, and a vector memory layer to deliver intelligent, context-aware enrollment conversations at scale.
 
 ---
 
-# Current Features
+## Why Aira?
 
-- AI-powered conversational course advisor
-- Human-like assistant interactions
-- Intelligent lead collection and qualification
-- Adaptive questioning flow
-- Intent-aware conversation handling
-- AI-assisted course recommendation engine
-- Lead tracking and management
-- Admin dashboard for monitoring leads
-- Background scheduler for follow-up workflows
+Enrollment teams at educational institutes face a common challenge: high inquiry volume, inconsistent follow-ups, and limited capacity to personally engage every prospective student. Aira addresses this by acting as an always-available AI enrollment assistant — one that understands student intent, collects and qualifies leads intelligently, and guides prospective students toward the right course.
+
+Built with privacy and cost efficiency in mind, Aira uses locally hosted LLMs through Ollama — avoiding third-party API dependencies while keeping inference costs near zero.
+
+---
+
+## Features
+
+### AI Conversation Engine
+- Human-like, intent-aware enrollment conversations
+- Adaptive questioning to understand student goals and background
+- AI-assisted course recommendations based on student profile
+
+### Lead Intelligence
+- Automated lead collection and qualification
+- Lead tracking and status management
+- Follow-up workflow automation via email
+
+### System & Infrastructure
 - Modular FastAPI backend architecture
-- Experimental vector-memory integration
-- Local LLM inference using Ollama
+- Admin dashboard for lead monitoring
+- Background scheduler for automated tasks
+- Experimental vector memory integration (FAISS + Sentence Transformers)
+- Local LLM inference — no external API required
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-## Backend
-- FastAPI
-- Python
-- SQLite
-
-## AI & NLP
-- Ollama
-- Local Open-Source LLMs
-- Sentence Transformers
-- FAISS Vector Search
-
-## Frontend
-- HTML
-- Jinja2 Templates
-
-## Automation
-- SMTP Email Automation
-- Background Scheduler
+| Layer | Technology |
+|---|---|
+| Backend | FastAPI, Python 3.12 |
+| Database | SQLite |
+| AI / NLP | Ollama, Sentence Transformers, FAISS |
+| Frontend | HTML, CSS, Jinja2 |
+| Automation | SMTP Email, Background Scheduler |
 
 ---
 
-# Supported Local Models
+## Supported Local Models
 
-The platform is currently being tested with locally running models through Ollama, including:
+Aira is tested with the following models via [Ollama](https://ollama.com):
 
-- Qwen
-- Llama 3
-- Mistral
-- Gemma
+- `qwen2.5:7b`
+- `llama3`
+- `mistral`
+- `gemma`
+
+Using locally hosted models ensures full data privacy and eliminates per-token API costs — making Aira suitable for cost-sensitive deployments.
 
 ---
 
-# Project Structure
+## Project Structure
 
-```bash
-project/
+```
+aira/
 │
-├── main.py
-├── db.py
-├── extract.py
-├── ai.py
-├── recommend.py
-├── followup.py
-├── scheduler.py
+├── main.py              # Application entry point
+├── db.py                # Database layer
+├── extract.py           # Data extraction utilities
+├── ai.py                # AI conversation engine
+├── recommend.py         # Course recommendation logic
+├── followup.py          # Follow-up automation
+├── scheduler.py         # Background task scheduler
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
 ├── start.sh
 ├── .env
 │
-├── templates/
-│   ├── index.html
-│   ├── admin.html
-│   └── login.html
+└── templates/
+    ├── index.html       # Chatbot interface
+    ├── admin.html       # Admin dashboard
+    └── login.html       # Authentication page
 ```
 
 ---
 
-# Installation
+## Getting Started
 
-## Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/your-username/aira.git
 cd aira
 ```
 
----
-
-## Create Virtual Environment
+### 2. Create and Activate a Virtual Environment
 
 ```bash
 python -m venv venv
-```
 
----
-
-## Activate Environment
-
-### Windows
-
-```bash
+# Windows
 venv\Scripts\activate
-```
 
-### Linux / Mac
-
-```bash
+# Linux / macOS
 source venv/bin/activate
 ```
 
----
-
-## Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+### 4. Set Up Ollama
 
-# Ollama Setup
-
-Install Ollama:
-
-- https://ollama.com
-
-Run a model locally:
+Install Ollama from [https://ollama.com](https://ollama.com), then pull and run a supported model:
 
 ```bash
 ollama run qwen2.5:7b
-```
-
-or
-
-```bash
+# or
 ollama run llama3
 ```
 
----
-
-# Run Application
+### 5. Run the Application
 
 ```bash
 uvicorn main:app --reload
 ```
 
-Open:
+Open in your browser: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
-```text
-http://127.0.0.1:8000
-```
+### 6. Run the Background Scheduler
 
----
-
-# Run Scheduler
-
-Open another terminal:
+In a separate terminal:
 
 ```bash
 python scheduler.py
@@ -182,68 +155,83 @@ python scheduler.py
 
 ---
 
-# Admin Dashboard
+## API Reference
 
-```text
-/admin
-```
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Main chatbot interface |
+| `/chat` | POST | AI conversation endpoint |
+| `/recommend` | POST | Course recommendation |
+| `/admin` | GET | Admin dashboard |
+| `/leads` | GET | Lead management view |
 
 ---
 
-# Development Status
+## Development Status
 
 | Module | Status |
 |---|---|
-| AI Conversational Assistant | Working Prototype |
-| Lead Management System | Working Prototype |
-| Course Recommendation Engine | In Development |
-| Email Follow-up Automation | In Progress |
-| WhatsApp Automation | Planned |
-| Admin Dashboard | In Development |
-| Vector Memory System | Experimental |
-| Docker Setup | Pending Optimization |
-| Cloud Deployment | Planned |
-| SaaS Architecture | Planned |
+| Conversational AI Assistant | ✅ Prototype Ready |
+| Lead Management System | ✅ Functional |
+| Course Recommendation Engine | 🔧 In Development |
+| Email Follow-up Automation | 🔧 In Progress |
+| Admin Dashboard | 🔧 In Development |
+| Vector Memory System | 🧪 Experimental |
+| WhatsApp Automation | 📋 Planned |
+| SaaS Multi-tenant Architecture | 📋 Planned |
+| Cloud Deployment | 📋 Planned |
 
 ---
 
-# Planned Improvements
+## Roadmap
 
-The project is currently under active development. Upcoming improvements include:
-
-- WhatsApp automation workflows
-- Advanced email follow-up sequences
-- Improved AI memory and contextual understanding
-- Dockerized deployment workflow
-- Cloud deployment pipeline
-- Enhanced analytics dashboard
-- Multi-user SaaS architecture
-- Role-based authentication
-- PostgreSQL migration
-- Production-grade background workers
-- Real-time communication workflows
+- [ ] WhatsApp automation workflows
+- [ ] Retrieval-Augmented Generation (RAG) for institute-specific knowledge
+- [ ] Improved contextual memory across sessions
+- [ ] PostgreSQL migration for production readiness
+- [ ] Dockerized deployment workflow
+- [ ] Role-based authentication
+- [ ] Multi-user SaaS architecture
+- [ ] Enhanced analytics dashboard
+- [ ] Advanced follow-up sequences with scheduling logic
+- [ ] Real-time communication workflows
 
 ---
 
-# Vision
+## Contributing
 
-Aira is being developed as a scalable AI-powered admission assistance platform capable of helping educational institutes automate student engagement, improve lead conversion workflows, and provide intelligent course guidance.
-
----
-
-# Author
-
-### Vyshnav
-
-Exploring:
-- AI Systems
-- Conversational AI
-- Intelligent Automation
-- AI Product Engineering
-- Applied Generative AI
+Contributions are welcome. If you'd like to report a bug, suggest a feature, or submit a pull request, please open an issue first to discuss the proposed change.
 
 ---
 
-# Disclaimer
+## Author
 
-This project is currently under active development and intended for learning, experimentation, and portfolio demonstration purposes.
+**Vyshnav**
+
+Just someone who finds AI genuinely fascinating — and builds things to figure out how far it can go. Aira is one of those experiments: part learning project, part real product, entirely driven by curiosity about what conversational AI can do in the real world.
+
+- GitHub: [@vyshhnv](https://github.com/vyshhnv)
+- LinkedIn: [in/vyshnavt](https://www.linkedin.com/in/vyshnavt/)
+- X: [@vsy936](https://x.com/vsy936)
+
+---
+
+## License
+
+Licensed under the **Apache License 2.0**.
+
+```
+Copyright 2026 Vyshnav
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
